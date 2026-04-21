@@ -1,7 +1,4 @@
-# Feature Spec · `<Feature Name>` · v<0.1>
-
-> **Template** · Feature-level, sprint-sized. Target length: 2–5 pages. A mid-level engineer should be able to read this end-to-end in under 20 minutes and start coding.
-> **How to use:** fill in every section. If a section genuinely doesn't apply, write "N/A — <reason>" rather than deleting it.
+# Feature Spec · `<Inventory>` · v<0.1>
 
 ---
 
