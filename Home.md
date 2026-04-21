@@ -111,7 +111,7 @@ Only NFRs that apply to **this feature**. Use numbers, not adjectives.
 - **States to cover:** Loading (Spinner), Error (Toast), Session Expired (Modal), Success (Green indicator).
 - **Design file:** `<Figma link · frame name>`
 
-> Every state you forget becomes a bug in QA.
+
 
 ## § 10 · Data Model
 
@@ -120,14 +120,40 @@ Sketch new or changed entities. Field name · type · constraints · relationshi
 ```
 EntityName {
   id:          uuid (pk)
+  microsoftId: string (unique, indexed)
+  email:       string (unique)
+  role:        enum ('Employee', 'Admin')
+  lastLogin:   timestamp
+  updatedAt:   timestamp
+}
+
+Item {
+  id:          uuid (pk)
+  name:        string (e.g., "📝 Notepad")
+  emoji:       string (max 8)
+  stockQty:    int (min 0)
+  updatedBy:   fk → users.id
+  updatedAt:   timestamp
+}
+
+Request {
+  id:          uuid (pk)
   userId:      fk → users.id
-  someField:   string (optional, max 30)
+  status:      enum ('Pending', 'Approved', 'Fulfilled', 'Rejected')
+  totalItems:  int
   createdAt:   timestamp
   updatedAt:   timestamp
 }
-```
 
-- **Volume:** `<expected rows / user · total>`
+RequestItems {
+  id:          uuid (pk)
+  requestId:   fk → requests.id
+  itemId:      fk → items.id
+  quantity:    int (min 1)
+}
+```
+- **Volume:** * Users: ~50–100 total rows based on office size.
+- *Requests* Requests: Expected ~10–20 rows per user per month; total ~12,000 rows/year.
 - **Limits:** `<max per user · enforced at app/db layer>`
 - **Migration:** `<new table / altered table / backfill needed?>`
 
