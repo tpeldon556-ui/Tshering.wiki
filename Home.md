@@ -1,34 +1,31 @@
-# Feature Spec · `<Feature Name>` · v<0.1>
+# Feature Spec · `<SELISE APP>` · v<0.1>
 
 > **Template** · Feature-level, sprint-sized. Target length: 2–5 pages. A mid-level engineer should be able to read this end-to-end in under 20 minutes and start coding.
 > **How to use:** fill in every section. If a section genuinely doesn't apply, write "N/A — <reason>" rather than deleting it.
 
 ---
 
-## § 01 · Metadata
+## § 01 · Log in
 
 | Field | Value |
 |---|---|
 | **Title** | `<log in  · product · vN>` |
-| **Status** | Draft / Review / Approved / Implemented / Archived |
+| **Status** | Draft |
 | **Version** | `0.1` |
-| **Author(s)** | `<Tshering>` |
+| **Author(s)** | `<Tshering Peldon>` |
 | **Reviewers** | Dev lead · QA lead · Design lead · Stakeholder |
-| **Last updated** | `YYYY-MM-DD` |
+| **Last updated** | `2026-04-21` |
 | **Ticket / epic** | `<JIRA-123 / LIN-456>` |
 
 ## § 02 · TL;DR
 
-Two or three sentences. What are we building, for whom, why, by when? Dense, specific, numbers where possible.
-
-> Example: *"We let mBoB users save up to 10 repeat billers as favourites on the Bill Payments home. Solves 36-per-year re-entry problem for 62% of users. Ships v1 end of May."*
-
+When the user logs in to their account, they must use their Microsoft account. The admin and the employee should have a different dashboards. Ships v1 at the end of April.
 ## § 03 · Problem Statement
 
-One tight paragraph. Whose pain · how big · evidence · why now.
+Manual email-based supply system causes administrative overload and inventory stockouts. This makes it hectic for both the administration and the employees. One tight paragraph. Whose pain · how big · evidence · why now.
 
-- **User segment:** `<who>`
-- **Pain:** `<what hurts, concretely>`
+- **User segment:** `<Administration and Employees>`
+- **Pain:** `< Time-consuming and lacks proper inventory management>`
 - **Scale:** `<frequency, volume, cost>`
 - **Evidence:** `<analytics / support tickets / research>`
 - **Why now:** `<trigger>`
