@@ -153,39 +153,35 @@ RequestItems {
 }
 ```
 - **Volume:** * Users: ~50–100 total rows based on office size.
-- *Requests* Requests: Expected ~10–20 rows per user per month; total ~12,000 rows/year.
-- **Limits:** `<max per user · enforced at app/db layer>`
-- **Migration:** `<new table / altered table / backfill needed?>`
+- *Requests*: Expected ~10–20 rows per user per month; total ~12,000 rows/year.
+- **Limits:**  Inventory: Enforced at the DB layer (stockQty >= 0).
+- *Requests:*  App-layer enforcement: "Submit" button disabled after first click to prevent duplicate POST requests.
+- **Migration:** * New Tables: All tables are new for V1.
+
+- *Auth Migration:* *No password backfill needed as authentication is strictly outsourced to Microsoft SSO.
+
+- *Security:* Indexing on microsoftId to ensure 2s-5s login performance targets.
 
 ## § 11 · Dependencies, Risks, Open Questions
 
 ### Dependencies
-- `<upstream API / service / team>`
-- `<design handoff>`
-- `<library / SDK>`
+- Identity API for SSO.
 
 ### Risks
-- `<what could go wrong · likelihood · mitigation>`
+- Risks: Network latency in remote areas causing SSO timeouts (Mitigation: 3G/5G specific performance targets).
 
-### Open Questions
-- `<unresolved decision>` — Owner: `<name>` — Deadline: `<date>`
 
 ## § 12 · Out of Scope (v1)
 
-Explicit "we are NOT doing this" list. Each line potentially prevents a week of rework.
+-Bulk uploads of inventory via Excel.
 
-- `<adjacent feature a stakeholder may expect>`
-- `<advanced capability for v2>`
-- `<legacy platform support>`
-- `<bulk / admin / power-user affordances>`
+-Manager approval for items costing > $500.
+
+-Dark Mode UI.
 
 ---
 
 ## Changelog
-
-- `v0.1` · initial draft · `<author>` · `YYYY-MM-DD`
-- `v0.5` · added NFRs, refined AC · `<author>` · `YYYY-MM-DD`
-- `v1.0` · approved · `YYYY-MM-DD`
 
 ---
 
@@ -193,16 +189,16 @@ Explicit "we are NOT doing this" list. Each line potentially prevents a week of 
 
 Tick before marking **Ready for Review**:
 
-- [ ] Metadata block complete (title, status, version, author, reviewers, date, ticket)
-- [ ] TL;DR is 2–3 sentences and stands alone
-- [ ] Problem names whose pain · how big · with evidence (not the solution)
-- [ ] Goals are measurable; non-goals are explicit
-- [ ] 2–4 named personas with concrete details
-- [ ] Functional requirements numbered (FR-01, FR-02…)
-- [ ] Acceptance criteria in Given/When/Then; ≥1 edge per FR
-- [ ] NFRs named in numbers, not adjectives
-- [ ] UX/UI names every state (incl. error, loading, offline)
-- [ ] Data model sketched — entities, fields, volumes, constraints
+- [X] Metadata block complete (title, status, version, author, reviewers, date, ticket)
+- [X] TL;DR is 2–3 sentences and stands alone
+- [X] Problem names whose pain · how big · with evidence (not the solution)
+- [X] Goals are measurable; non-goals are explicit
+- [X] 2–4 named personas with concrete details
+- [X] Functional requirements numbered (FR-01, FR-02…)
+- [X] Acceptance criteria in Given/When/Then; ≥1 edge per FR
+- [X] NFRs named in numbers, not adjectives
+- [X] UX/UI names every state (incl. error, loading, offline)
+- [X] Data model sketched — entities, fields, volumes, constraints
 - [ ] Dependencies, risks, open questions each listed separately
 - [ ] Out of scope is explicit and specific
 - [ ] A mid-level engineer could start coding after reading this
