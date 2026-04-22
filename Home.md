@@ -22,7 +22,7 @@ Building a login feature with Microsoft SSO authentication. Ships v1 for interna
 - **User segment:** All office employees and administrative staff
 
 
-## § 04 · Goals & Non-goals
+## § 04 · Scope & out of scope
 
 ### Scope 
 - Easy login ·credentials handled via Microsoft SSO 
@@ -35,13 +35,11 @@ Building a login feature with Microsoft SSO authentication. Ships v1 for interna
 
 ## § 05 · Users & Personas
 
-### Primary — Kuenlay (Employee)
-- context · 20 · Thimphu · Frequent user
-- Wants to quickly grab a notepad; frustrated by waiting for email replies.
+### As a user - as an employee I want to log in the portal with my Microsoft account with a simple click to view my specific order history and submit new requests.
 
-### Secondary — Rabden (Admin)
-- context . 21 . Thimphu . High authority role 
-- Needs to see company's inventory levels; wants to approve requests with one click; hates manual data entry.
+### As a user - as an admin I want to enter the portal to manage system-wide requisitions and sync employee data, ensuring all department requests are tracked accurately.
+
+### As a user - as an admin I want to be able to order items for myself, thus  I should be able to approve the order items and accept order request for myself.
 
 ### Edge — Low-Bandwidth User
 - context . Field staff on 3G network
@@ -63,14 +61,18 @@ Building a login feature with Microsoft SSO authentication. Ships v1 for interna
 - **Then** I am redirected to my specific dashboard in either employee or administration.
 
 ### AC-02 · `<Role Restriction>`
-- **Given** I am logged in as an "Employee".
-- **When** I try to manually access the /admin URL.
-- **Then** The system denies access and redirects me to the order page.
+- **Given** I have successfully authenticated via SSO.
+- **When** The system checks my Microsoft Entra ID (Azure AD) groups.
+- **Then** I am granted access only to the features assigned to my role (e.g., Admins see "HR Sync," Employees see "Order History").
 
 ### AC-03 · `<Error Messaging>`.
 - **Given** A database connection failure.
 - **When** I click the "Submit" button.
 - **Then** The screen displays "Try again / Contact support" and does not create a duplicate entry.
+### AC-04 . **Session Timeout**
+- **Given** I am logged into the portal.
+- **When** There is no mouse or keyboard activity for 15 minutes.
+- **Then** The system terminates the session and redirects me to the login page with a "Session Expired" message.
 
 ## § 08 · Non-Functional Requirements
 
@@ -79,7 +81,7 @@ Building a login feature with Microsoft SSO authentication. Ships v1 for interna
 | **Performance** | p95 response time for page loads; Login < 2s (5G) / < 5s (3G). |
 | **Security** | Microsoft SSO; No cross-role account leakage. |
 | **Reliability** | "Submit" button disabled on first click to prevent administrative spam. |
-| **Accessibility** | All primary actions (Submit/Approve) on the Right Side (Thumb-zone). |
+| **Accessibility** | The login button should be on the middle of the page. |
 | **Scalability** | 30 concurrent users without degradation |
 | **Compatibility** | iOS · Android . Windows |
 | **Session** | Absolute session timeout after 15 minutes of idle time |
@@ -87,12 +89,19 @@ Building a login feature with Microsoft SSO authentication. Ships v1 for interna
 
 ## § 09 · UX & UI
 
-- **Entry point:** Microsoft SSO Portal.
-- **Primary screen:** Dashboard (Grid of Item Cards for Employees / Table for Admins).
-- **Secondary flows:** "My Request History" list.
-- **States to cover:** Loading (Spinner), Error (Toast), Session Expired (Modal), Success (Green indicator).
-- **Design file:** `<Figma link · frame name>`
+- **Entry Point**: A clean, centered landing page with the company logo.
 
+- **Primary Call to Action (CTA)**: A single, prominent button: "Sign in with Microsoft" (using the official Microsoft brand guidelines/logo).
+
+**States to Cover:**
+
+**Loading State**: A skeleton screen or branded spinner while the SSO redirect is processing.
+
+**Error State**: Inline alerts for "Unauthorized Domain" or "Network Timeout."
+
+**Timeout Notification**: A modal popup appearing at the 14-minute mark: "Your session is about to expire. Click anywhere to stay logged in."
+
+**UI Constraints**: Mobile-first responsive design. The login button must be a minimum of 44px in height to ensure "fat-finger" accessibility for field staff.
 
 
 ## § 10 · Data Model
@@ -152,37 +161,5 @@ RequestItems {
 - Risks: Network latency in remote areas causing SSO timeouts (Mitigation: 3G/5G specific performance targets).
 
 
-## § 12 · Out of Scope (v1)
-
--Bulk uploads of inventory via Excel.
-
--Manager approval for items costing > $500.
-
--Dark Mode UI.
-
 ---
 
-## Changelog
-
----
-
-## Spec Author's Pre-Review Checklist
-
-Tick before marking **Ready for Review**:
-
-- [X] Metadata block complete (title, status, version, author, reviewers, date, ticket)
-- [X] TL;DR is 2–3 sentences and stands alone
-- [X] Problem names whose pain · how big · with evidence (not the solution)
-- [X] Goals are measurable; non-goals are explicit
-- [X] 2–4 named personas with concrete details
-- [X] Functional requirements numbered (FR-01, FR-02…)
-- [X] Acceptance criteria in Given/When/Then; ≥1 edge per FR
-- [X] NFRs named in numbers, not adjectives
-- [X] UX/UI names every state (incl. error, loading, offline)
-- [X] Data model sketched — entities, fields, volumes, constraints
-- [ ] Dependencies, risks, open questions each listed separately
-- [ ] Out of scope is explicit and specific
-- [ ] A mid-level engineer could start coding after reading this
-- [ ] Reads end-to-end in < 20 minutes
-- [ ] No adjectives a QA can't test ("fast", "intuitive", "user-friendly")
-- [ ] Changelog present
