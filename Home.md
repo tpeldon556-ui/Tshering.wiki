@@ -58,7 +58,7 @@ Building a centralized digital catalog for office supplies that replaces manual 
 - **FR-02** · `<Visual Catalog>` - As an employee, I want to see items with emojis (e.g., 📝, 🖊️), so that I can quickly identify supplies. 
 - **FR-03** · `<Stock Management>` - As an admin, I want to add or edit inventory, so that the catalog remains accurate.
 - **FR-04** . `<Auto logout>` - As a security conscious user, I want the  system to log me out after 15 minutes of inactivity, so that my account stays safe.
-- **FR-05** . Admin - as an admin, I want to be able to request an order separately, so that there won't be confusion in inventory and order.
+- **FR-05** . Admin - as an admin, I want to be able  submit my own requisitory.
 
 ## § 07 · Acceptance Criteria
 
