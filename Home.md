@@ -45,17 +45,17 @@ One tight paragraph. Whose pain · how big · evidence · why now.
 
 Name **2–4 concrete personas**. Real details — location, age, context, constraints.
 
-### Primary — `<Kuenlay (Employee)>`
-- `<context · 20 · Thimphu · Frequent user>`
-- `<Wants to quickly grab a notepad; frustrated by waiting for email replies.>`
+### Primary — Kuenlay (Employee)
+- context · 20 · Thimphu · Frequent user
+- Wants to quickly grab a notepad; frustrated by waiting for email replies.
 
-### Secondary — `<Rabden (Admin)>`
-- `<context . 21 . Thimphu . High authority role >`
-- `<Needs to see company's inventory levels; wants to approve requests with one click; hates manual data entry.>`
+### Secondary — Rabden (Admin)
+- context . 21 . Thimphu . High authority role 
+- Needs to see company's inventory levels; wants to approve requests with one click; hates manual data entry.
 
-### Edge — `<Low-Bandwidth User>`
-- `<context . Field staff on 3G network>`
-- `<Needs the app to remain functional and login within 5 seconds despite slow connectivity >`
+### Edge — Low-Bandwidth User
+- context . Field staff on 3G network
+- Needs the app to remain functional and login within 5 seconds despite slow connectivity 
 
 ## § 06 · Functional Requirements
 
