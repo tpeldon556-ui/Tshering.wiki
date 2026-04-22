@@ -1,4 +1,4 @@
-# Feature Spec · `<Inventory>` · v<0.1>
+#  `<Inventory>` · v<0.1>
 
 ---
 
@@ -41,8 +41,6 @@ Building a centralized digital catalog for office supplies that replaces manual 
 
 ## § 05 · Users & Personas
 
-Name **2–4 concrete personas**. Real details — location, age, context, constraints.
-
 ### Primary — Kuenlay (Employee)
 - context · 20 · Thimphu · Frequent user
 - Wants to quickly grab a notepad; frustrated by waiting for email replies.
@@ -56,8 +54,6 @@ Name **2–4 concrete personas**. Real details — location, age, context, const
 - Needs the app to remain functional and login within 5 seconds despite slow connectivity 
 
 ## § 06 · Functional Requirements
-
-Numbered list. Each is one user-visible behaviour. Format: "As a X, I want Y, so that Z".
 
 - **FR-01** · `<Microsoft SSO Login>` — As a user, I want to log in using my Microsoft account, so that I don't have to manage another password and it is more secure.
 - **FR-02** · `<Visual Catalog>` - As an employee, I want to see items with emojis (e.g., 📝, 🖊️), so that I can quickly identify supplies. 
