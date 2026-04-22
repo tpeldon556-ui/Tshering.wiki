@@ -11,7 +11,7 @@
 | **Version** | `0.1` |
 | **Author(s)** | `<Tshering Peldon>` |
 | **Reviewers** | Dev lead · QA lead · Design lead · Stakeholder |
-| **Last updated** | `YYYY-MM-DD` |
+| **Last updated** | `2026-04-21` |
 | **Ticket / epic** | `<JIRA-123 / LIN-456>` |
 
 ## § 02 · TL;DR
@@ -22,24 +22,24 @@ Building a centralized digital catalog for office supplies that replaces manual 
 
 One tight paragraph. Whose pain · how big · evidence · why now.
 
-- **User segment:** `<All office employees and administrative staff>`
-- **Pain:** `<Administrative overload and frequent stock-outs caused by manual, fragmented email tracking.>`
-- **Scale:** `<50 requests/week across 7 departments with 0% real-time inventory visibility.>`
-- **Evidence:** `<Documented "Manual Email Burden" 
-- **Why now:** `<Need for a centralized audit trail to prevent resource waste and scaling bottlenecks.>`
+- **User segment:** All office employees and administrative staff
+- **Pain:** Administrative overload and frequent stock-outs caused by manual, fragmented email tracking.
+- **Scale:** 50 requests/week across 7 departments with 0% real-time inventory visibility.
+- **Evidence:** Documented "Manual Email Burden" 
+- **Why now:** Need for a centralized audit trail to prevent resource waste and scaling bottlenecks.
 
 
 ## § 04 · Goals & Non-goals
 
 ### Goals (measurable)
-- `<Easy login ·credentials handled via Microsoft SSO · 100%>`
-- `<Reduced stockout · inventory accuracy rate increased · 95%>`
-- `<Efficiency improvement · Average request processing time · 5 minutes (from current ~4 hours via email)>`
+- Easy login ·credentials handled via Microsoft SSO · 100%
+- Reduced stockout · inventory accuracy rate increased · 95%
+- Efficiency improvement · Average request processing time · 5 minutes (from current ~4 hours via email)
 
 ### Non-goals (explicit)
-- Not: `<External vendor procurement or automatic purchasing from suppliers>`
-- Not: `<Budgeting or cost-center charging (V1 is volume-tracking only)>`
-- Not: `<Physical delivery service (self-pickup only)>`
+- Not: External vendor procurement or automatic purchasing from suppliers
+- Not: Budgeting or cost-center charging (V1 is volume-tracking only
+- Not: Physical delivery service (self-pickup only
 
 ## § 05 · Users & Personas
 
