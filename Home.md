@@ -20,8 +20,6 @@ Building a centralized digital catalog for office supplies that replaces manual 
 
 ## § 03 · Problem Statement
 
-One tight paragraph. Whose pain · how big · evidence · why now.
-
 - **User segment:** All office employees and administrative staff
 - **Pain:** Administrative overload and frequent stock-outs caused by manual, fragmented email tracking.
 - **Scale:** 50 requests/week across 7 departments with 0% real-time inventory visibility.
@@ -65,10 +63,9 @@ Numbered list. Each is one user-visible behaviour. Format: "As a X, I want Y, so
 - **FR-02** · `<Visual Catalog>` - As an employee, I want to see items with emojis (e.g., 📝, 🖊️), so that I can quickly identify supplies. 
 - **FR-03** · `<Stock Management>` - As an admin, I want to add or edit inventory, so that the catalog remains accurate.
 - **FR-04** . `<Auto logout>` - As a security conscious user, I want the  system to log me out after 15 minutes of inactivity, so that my account stays safe.
+- **FR-05** . Admin - as an admin, I want to be able to request an order separately, so that there won't be confusion in inventory and order.
 
 ## § 07 · Acceptance Criteria
-
-Every FR gets 1–3 AC in **Given / When / Then** form. At least one edge case per FR.
 
 ### AC-01 · `<Microsoft Authentication>`
 - **Given** I am on the login page.
@@ -86,8 +83,6 @@ Every FR gets 1–3 AC in **Given / When / Then** form. At least one edge case p
 - **Then** The screen displays "Try again / Contact support" and does not create a duplicate entry.
 
 ## § 08 · Non-Functional Requirements
-
-Only NFRs that apply to **this feature**. Use numbers, not adjectives.
 
 | Category | Requirement |
 |---|---|
@@ -112,7 +107,6 @@ Only NFRs that apply to **this feature**. Use numbers, not adjectives.
 
 ## § 10 · Data Model
 
-Sketch new or changed entities. Field name · type · constraints · relationships.
 
 ```
 EntityName {
