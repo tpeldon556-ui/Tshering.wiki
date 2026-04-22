@@ -10,7 +10,7 @@
 | **Status** | Draft |
 | **Version** | `0.1` |
 | **Author(s)** | `<Tshering Peldon>` |
-| **Reviewers** | Dev lead · QA lead · Design lead · Stakeholder |
+| **Reviewers** | Dev lead · QA lead · Design lead ·  |
 | **Last updated** | `2026-04-21` |
 | **Ticket / epic** | `<JIRA-123 / LIN-456>` |
 
