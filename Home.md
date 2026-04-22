@@ -1,42 +1,37 @@
 #  `<Inventory>` · v<0.1>
-
+**Login**
 ---
 
 
 | Field | Value |
 |---|---|
-| **Title** | `<Office Supplies>` |
+| **Title** | `<Login>` |
 | **Status** | Draft |
 | **Version** | `0.1` |
 | **Author(s)** | `<Tshering Peldon>` |
 | **Reviewers** | Dev lead · QA lead · Design lead ·  |
-| **Last updated** | `2026-04-21` |
+| **Last updated** | `2026-04-22` |
 | **Ticket / epic** | `<JIRA-123 / LIN-456>` |
 
 ## § 02 · TL;DR
 
-Building a centralized digital catalog for office supplies that replaces manual email requests. It features Microsoft SSO authentication, role-based dashboards (Employee vs. Admin), and real-time inventory tracking. Ships v1 for internal testing by the end of April.
+Building a login feature with Microsoft SSO authentication. Ships v1 for internal testing by the end of April.
 
 ## § 03 · Problem Statement
 
 - **User segment:** All office employees and administrative staff
-- **Pain:** Administrative overload and frequent stock-outs caused by manual, fragmented email tracking.
-- **Scale:** 50 requests/week across 7 departments with 0% real-time inventory visibility.
-- **Evidence:** Documented "Manual Email Burden" 
-- **Why now:** Need for a centralized audit trail to prevent resource waste and scaling bottlenecks.
 
 
 ## § 04 · Goals & Non-goals
 
-### Goals (measurable)
-- Easy login ·credentials handled via Microsoft SSO · 100%
-- Reduced stockout · inventory accuracy rate increased · 95%
-- Efficiency improvement · Average request processing time · 5 minutes (from current ~4 hours via email)
+### Scope 
+- Easy login ·credentials handled via Microsoft SSO 
+- Session management .the system will log out the user after 15 minutes of inactivity
 
-### Non-goals (explicit)
-- Not: External vendor procurement or automatic purchasing from suppliers
-- Not: Budgeting or cost-center charging (V1 is volume-tracking only
-- Not: Physical delivery service (self-pickup only
+### Out of scope
+- Not: Logging in with Gmail.
+- Not: local password database. No need to create a password storage as Microsoft SSO will handle it.
+- Not: Profile editing. users will not be able to update their username and photos on the website as the information from their Microsoft account will be used.
 
 ## § 05 · Users & Personas
 
