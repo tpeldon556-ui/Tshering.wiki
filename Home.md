@@ -108,49 +108,34 @@ Building a login feature with Microsoft SSO authentication. Ships v1 for interna
 
 
 ```
-EntityName {
-  id:          uuid (pk)
-  microsoftId: string (unique, indexed)
-  email:       string (unique)
-  role:        enum ('Employee', 'Admin')
-  lastLogin:   timestamp
-  updatedAt:   timestamp
-}
+erDiagram
+    USER ||--o{ SESSION : "owns"
+    USER ||--o{ ORDER_HISTORY : "tracks"
+    ROLE ||--o{ USER : "assigns"
 
-Item {
-  id:          uuid (pk)
-  name:        string (e.g., "📝 Notepad")
-  emoji:       string (max 8)
-  stockQty:    int (min 0)
-  updatedBy:   fk → users.id
-  updatedAt:   timestamp
-}
+    USER {
+        uuid id PK
+        string microsoft_oid UK "Unique ID from Microsoft"
+        string email "Company email"
+        string display_name
+        int role_id FK
+        timestamp created_at
+        timestamp last_login
+    }
 
-Request {
-  id:          uuid (pk)
-  userId:      fk → users.id
-  status:      enum ('Pending', 'Approved', 'Fulfilled', 'Rejected')
-  totalItems:  int
-  createdAt:   timestamp
-  updatedAt:   timestamp
-}
+    SESSION {
+        uuid id PK
+        uuid user_id FK
+        string session_token UK
+        timestamp expires_at
+        timestamp last_activity_at
+    }
 
-RequestItems {
-  id:          uuid (pk)
-  requestId:   fk → requests.id
-  itemId:      fk → items.id
-  quantity:    int (min 1)
-}
+    ROLE {
+        int id PK
+        string role_name "Admin, Employee"
+    }
 ```
-- **Volume:** * Users: ~50–100 total rows based on office size.
-- *Requests*: Expected ~10–20 rows per user per month; total ~12,000 rows/year.
-- **Limits:**  Inventory: Enforced at the DB layer (stockQty >= 0).
-- *Requests:*  App-layer enforcement: "Submit" button disabled after first click to prevent duplicate POST requests.
-- **Migration:** * New Tables: All tables are new for V1.
-
-- *Auth Migration:* *No password backfill needed as authentication is strictly outsourced to Microsoft SSO.
-
-- *Security:* Indexing on microsoftId to ensure 2s-5s login performance targets.
 
 ## § 11 · Dependencies, Risks, Open Questions
 
